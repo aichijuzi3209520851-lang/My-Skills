@@ -23,6 +23,16 @@ description: "Fills blank weekly work-summary docx templates from daily diaries,
 | 上周已填周总结 docx | 字体格式参照 + 计划闭环核对 | 可跳过闭环，格式从模板标签单元格推断 |
 | 评审标准（HTML/文档） | 撰写对标 | 使用 `references/criteria.md` 默认标准 |
 
+## 前置条件与依赖
+
+| 依赖 | 来源 | 接口 | 说明 |
+|---|---|---|---|
+| Python 3 | 系统环境 | `python --version` | 提取与打包均依赖它 |
+| docx skill | TRAE 内置 skill，路径如 `~/.trae-cn/builtin/work/default/skills/docx`（Windows：`c:\Users\<用户名>\.trae-cn\builtin\work\default\skills\docx`） | `scripts/unpack.py <docx> <dir>`；`scripts/pack.py <dir> <输出.docx> --original <模板.docx>` | 提供解包/打包与 XML 校验，pack 成功必须输出 `All validations PASSED` |
+| LibreOffice（可选） | 系统环境 | `soffice --headless --convert-to pdf` | 最终 PDF 目视校验 |
+
+若 docx skill 路径不存在或接口变化（脚本改名/参数变化），Step 0 会立即报错停止，**不得**自行绕过或手写打包逻辑，告知用户检查 TRAE 版本或 docx skill 安装情况。
+
 ## 使用前提醒（调用本 Skill 后，先向用户播报）
 
 开始干活前，先用一两句话提醒用户：
@@ -78,6 +88,7 @@ description: "Fills blank weekly work-summary docx templates from daily diaries,
 2. 阅读 `word/document.xml`，定位每个空白内容单元格（通常只含一个空 `<w:p>`）
 3. 按 `references/cell-template.xml` 的结构，用 Edit 工具将空段落替换为内容段落：
    - 字体、字号**必须**照抄上周已填内容单元格（或模板标签单元格）的 `<w:rPr>`
+   - 字体 fallback 顺序：上周已填内容单元格 → 模板标签单元格 → 若取到的是主题字体（如 `w:ascii="minorHAnsi"`，无显式字体名，照抄可能不生效），回退为显式写入 `仿宋_GB2312` + `sz=21`（显式字体覆盖主题字体，保证所见即所得），并在交付时向用户说明发生了回退
    - 每条编号条目一个独立 `<w:p>`，不用换行符
    - 中文引号直接写 `“ ”` 字符；不要写 `&#x201C;` 等 XML 实体
    - 保留模板已有的行距设置（如 `<w:spacing w:line="220" w:lineRule="exact"/>`）
@@ -90,7 +101,7 @@ description: "Fills blank weekly work-summary docx templates from daily diaries,
    - 必须看到 `All validations PASSED`，失败则修复 XML 后重打
    - 核对打包输出的段落增量：`Paragraphs: A → B`，B-A 必须等于实际新增段落数；不符说明有编辑丢失，回 unpacked 检查并重填
    - 若需手工生成 `w14:paraId`，必须小于 `0x80000000`（8 位十六进制），否则校验报 ID 约束违规
-2. 用 `scripts/extract_docx_text.py` 重新提取输出文档文本，逐项核对：
+2. 用 `scripts/extract_docx_text.py` 重新提取输出文档文本，逐项核对（加 `--coords` 参数可输出「[表t 行r 列c]」坐标，便于逐格核对内容落在正确单元格）：
    - [ ] 各栏目内容齐全、栏目顺序与模板一致
    - [ ] 表头、姓名/岗位/日期行、填写说明与模板完全一致（未被误改）
    - [ ] 无乱码：重点排查编码错乱字符（如"浠"类）、字面量 `&#x...;` 实体、问号/菱形替换符
