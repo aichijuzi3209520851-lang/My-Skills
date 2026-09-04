@@ -1,0 +1,23 @@
+<!--
+内容单元格标准段落模板（每条编号条目一个独立 <w:p>）
+
+使用方法：
+1. {FONT} / {SIZE} 必须照抄"上周已填内容单元格"或"模板标签单元格"的 <w:rPr> 值，
+   例如仿宋_GB2312 五号对应：{FONT}=仿宋_GB2312，{SIZE}=21
+2. {编号条目文本} 直接写中文原文，中文引号用 “ ” 字符，禁止写 &#x201C; 等实体
+3. 若模板空段落自带行距设置（如 <w:spacing w:line="220" w:lineRule="exact"/>），保留之
+4. 替换对象是空白内容单元格里那个空 <w:p>；标签单元格、表头行、边框列宽一律不动
+-->
+<w:p>
+  <w:pPr>
+    <w:spacing w:after="0" w:line="220" w:lineRule="exact"/>
+  </w:pPr>
+  <w:r>
+    <w:rPr>
+      <w:rFonts w:ascii="{FONT}" w:hAnsi="{FONT}" w:eastAsia="{FONT}" w:hint="eastAsia"/>
+      <w:sz w:val="{SIZE}"/>
+      <w:szCs w:val="{SIZE}"/>
+    </w:rPr>
+    <w:t>{编号条目文本}</w:t>
+  </w:r>
+</w:p>
