@@ -1,22 +1,25 @@
 # My-Skills
 
-个人 DIY 的 TRAE Skills 仓库。每个 Skill 是一个独立的顶层目录，整体拷贝到项目的 `.trae/skills/` 下即可安装使用。
+个人 DIY 的 Agent Skills 仓库。按领域分目录（如 `UI/`），每个 Skill 是一个独立子目录，整体拷贝到对应 Agent 的 skills 目录即可安装使用。
 
-## 目录约定
+## 目录结构
 
-- 一个 Skill 一个顶层目录，目录名 = Skill 名（与 SKILL.md frontmatter 中的 `name` 一致）
-- 目录内标准结构：
+- 顶层按领域分类：`UI/`（UI 设计类）等
+- 一个 Skill 一个子目录，目录名 = Skill 名（与 SKILL.md frontmatter 中的 `name` 一致）
+- 各领域目录内有独立的 README.md 做分类索引与详细说明
+- Skill 内标准结构：
   - `SKILL.md`（必备）：Skill 入口，含 frontmatter（name / description）与完整工作流
-  - `references/`（可选）：参考资料，如评审标准、XML 模板等
-  - `scripts/`（可选）：配套脚本（仅 Python 标准库优先）
+  - `references/`（可选）：参考资料，如评审标准、参数表、雷点清单等
+  - `scripts/` 或 `assets/`（可选）：配套脚本与模板
   - `examples/`（可选）：脱敏的最小可运行示例（输入 + 预期输出）
 - 不入库：测试产物、临时解包目录、个人数据与一次性任务文件
 
 ## Skill 索引
 
-| Skill | 用途 | 运行依赖 |
-|---|---|---|
-| [weekly-summary-filler](weekly-summary-filler/) | 依据「日总结素材 + 上周已填周总结 + 优秀评审标准」起草本周周总结，并填入空白 Word 周总结表；表格格式零改动，只填内容 | Python 3、TRAE 内置 docx skill（unpack/pack 脚本）；可选 LibreOffice |
+| Skill | 领域 | 用途 | 运行依赖 |
+|---|---|---|---|
+| [weekly-summary-filler](weekly-summary-filler/) | 办公 | 依据「日总结素材 + 上周已填周总结 + 优秀评审标准」起草本周周总结，并填入空白 Word 周总结表；表格格式零改动，只填内容 | Python 3、TRAE 内置 docx skill（unpack/pack 脚本）；可选 LibreOffice |
+| [LCW-UI-YTBL](UI/LCW-UI-YTBL/) | UI | 液态玻璃（Liquid Glass / 毛玻璃）UI 主题制作方法论：五层光学模型、70 轮实证终版参数、23 条雷点、像素级验收与自我迭代协议（详见 [UI/README.md](UI/README.md)） | Node.js（仅 aura 生成器脚本） |
 
 ## 外部依赖说明
 

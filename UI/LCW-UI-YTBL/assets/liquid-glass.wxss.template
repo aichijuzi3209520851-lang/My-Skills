@@ -1,0 +1,58 @@
+/* 液态玻璃材质层模板（WXSS / Web CSS 通用）
+ * 用法：@import 进全局样式（小程序放 app.wxss 第 2 行）。
+ * 消费 8 个派生 token（由主题层输出字面值）：
+ *   --lg-fill / --lg-fill-strong / --lg-blur / --lg-rim-outline / --lg-rim-width
+ *   --lg-specular / --lg-refract / --lg-edge-*（inset 链）
+ * 旧主题未输出这些 token 时，fallback 链保证恒等降级（P23）。
+ */
+
+/* ===== 1. 通用玻璃面板 ===== */
+.lg-panel.lg-panel {                 /* 双类提特异性，避免 !important（P11） */
+  background-color: var(--lg-fill, var(--color-surface, #ffffff));
+  background-image: var(--lg-specular, none), var(--lg-refract, none);
+  background-repeat: no-repeat, no-repeat;
+  background-size: 100% 100%, 100% 100%;
+  outline: var(--lg-rim-width, 0) solid var(--lg-rim-outline, transparent);
+  outline-offset: -2rpx;             /* Web: -2px */
+  box-shadow:
+    inset 0 1px 0 var(--lg-rim-top, transparent),          /* 顶部受光 */
+    inset 0 -1px 2px var(--lg-inner-shade, transparent),   /* 内收暗面 */
+    inset 0 0 0 1px var(--lg-edge-dark, transparent),      /* 暗描边 */
+    var(--lg-outer, none);                                  /* 极淡外落影（P9） */
+  -webkit-backdrop-filter: var(--lg-blur, none);
+  backdrop-filter: var(--lg-blur, none);
+}
+
+/* ===== 2. blur 增强层：@supports 必须 or（P10，and = 永不生效）===== */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .lg-panel.lg-panel {
+    -webkit-backdrop-filter: var(--lg-blur, blur(22px) saturate(150%) brightness(1.04));
+    backdrop-filter: var(--lg-blur, blur(22px) saturate(150%) brightness(1.04));
+  }
+}
+
+/* ===== 3. 容器接管层示例（双类选择器，零 WXML 改动）=====
+ * 按项目实际类名扫描后生成；分档规则：
+ *   页面容器 → --lg-fill；浮层/TabBar/照片徽标 → --lg-fill-strong（P19）
+ */
+.day-group.day-group,
+.card.card {
+  background-color: var(--lg-fill, var(--color-surface, #ffffff));
+  background-image: var(--lg-specular, none), var(--lg-refract, none);
+  -webkit-backdrop-filter: var(--lg-blur, none);
+  backdrop-filter: var(--lg-blur, none);
+  outline: var(--lg-rim-width, 0) solid var(--lg-rim-outline, transparent);
+  outline-offset: -2rpx;
+}
+
+/* ===== 4. hero 大卡（浅玻璃深字）===== */
+.lg-hero.lg-hero {
+  background-image: var(--lg-hero-bg, none), var(--lg-specular, none);
+  color: var(--lg-hero-ink, var(--color-text, #222222));
+  -webkit-backdrop-filter: var(--lg-blur, none);
+  backdrop-filter: var(--lg-blur, none);
+}
+
+/* ===== 5. 刻意不做玻璃的类（示例，按项目自行维护名单）=====
+ * 贴边无圆角容器、小勾选框（靠边界辨认）、密集数字表格、相机预览。
+ */
