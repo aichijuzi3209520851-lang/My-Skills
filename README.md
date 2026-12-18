@@ -1,5 +1,7 @@
 # My-Skills
 
+![My Skills 技能展示](assets/my-skills.jpeg)
+
 个人 DIY 的 Agent Skills 仓库。按领域分目录（如 `UI/`），每个 Skill 是一个独立子目录，整体拷贝到对应 Agent 的 skills 目录即可安装使用。
 
 ## 目录结构
