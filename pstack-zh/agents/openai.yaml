@@ -1,0 +1,7 @@
+interface:
+  display_name: "土豆姐智能助手"
+  short_description: "按你的话自动选择澄清需求、完善提示词、比较方案、实际验收和复盘等方法"
+  default_prompt: "请用 $pstack-zh 根据我的需求选择合适的土豆姐方法，遵守已有规则。"
+
+policy:
+  allow_implicit_invocation: true

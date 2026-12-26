@@ -22,6 +22,41 @@
 |---|---|---|---|
 | [weekly-summary-filler](weekly-summary-filler/) | 办公 | 依据「日总结素材 + 上周已填周总结 + 优秀评审标准」起草本周周总结，并填入空白 Word 周总结表；表格格式零改动，只填内容 | Python 3、TRAE 内置 docx skill（unpack/pack 脚本）；可选 LibreOffice |
 | [LCW-UI-YTBL](UI/LCW-UI-YTBL/) | UI | 液态玻璃（Liquid Glass / 毛玻璃）UI 主题制作方法论：五层光学模型、70 轮实证终版参数、23 条雷点、像素级验收与自我迭代协议（详见 [UI/README.md](UI/README.md)） | Node.js（仅 aura 生成器脚本） |
+| [pstack-zh](pstack-zh/) | AI 协作 / 提示词 | 土豆姐 pstack 中文助手：自动识别需求，选择 13 种方法，配合真实验收与对抗性审查 | 纯 Markdown / YAML；支持 Agent Skills 的客户端 |
+
+## 新增 · 土豆姐智能助手（pstack-zh）
+
+> 这套技能包是爱吃橘子的小梁利用下班时间，自己使用 AI 搜集资料、整理、适配和制作的。衷心感谢土豆姐 Lauren Tan（@poteto）分享并开源 pstack 的提示词与工作方法。
+
+这是一份基于 [Lauren Tan 的开源 pstack](https://github.com/cursor/plugins/tree/main/pstack) 的个人中文版 Skill。最初从 GitHub 整理 13 份英文提示词和工作方法，随后把它们变成一个中文语义路由器：不用背命令，自然语言就能选用目标对齐、专家级深化、术语重构、通俗表达、提示词编写、示例、实证验收、重复错误纠正、规则清理、个人工作流、并行方案竞赛、对抗性审查和总控工作模式。简单任务直做，复杂任务按需组合。
+
+**项目来源与鸣谢：** 感谢土豆姐 Lauren Tan（@poteto）开放分享 pstack；本中文版由爱吃橘子的小梁下班后借助 AI 搜集、整理、适配制作，非上游官方中文版本。保留 [原版 MIT 许可](pstack-zh/LICENSE) 与 [13 份英文原文](pstack-zh/upstream/english-originals.md)，支持随时回查。
+
+### 安装与跨客户端部署
+
+下载本仓库后，只需复制完整的 [pstack-zh](pstack-zh/) 文件夹到支持的 AI Agent 技能目录（须包含 SKILL.md 和 references，目录名不要更改），或使用客户端提供的导入功能。Windows 的 `~` 为 `%USERPROFILE%`，macOS/Linux 为用户主目录。以下为全局安装建议：
+
+| AI Agent | 安装位置或方法 | 手动/验收调用 |
+|---|---|---|
+| OpenAI Codex | `~/.agents/skills/` 或项目 `.agents/skills/`；新版注意技能发现设置 | `$pstack-zh` 或 Skills 列表 |
+| Claude Code | `~/.claude/skills/` | `/pstack-zh` |
+| TRAE CN / TraeWork | `~/.trae-cn/skills/` 或项目 `.trae/skills/`，TraeWork 可按界面上传 | `/pstack-zh` |
+| 腾讯 WorkBuddy | 将 pstack-zh 文件夹压缩为 ZIP；用技能页「添加技能→上传技能」导入 | 已安装中启用，点名调用 |
+| DeepSeek Harness（DSH） | `~/.dsh/skills/`（配置了 DSH_HOME 则用其下的 skills）或共享 `.agents/skills/` | `/pstack-zh` |
+| 智谱 ZCode | `~/.zcode/skills/` 或项目/共享技能目录，也可设置中导入 | `$pstack-zh` |
+| 豆包 | 普通聊天未核实支持本地技能目录；开放平台可按官方方案部署个人插件/技能 | 在支持技能的豆包场景启用后验证；普通聊天可手动参考文件 |
+
+**更详细的安装教程（Windows/macOS/Linux、各平台官方文档、豆包部署边界及 Codex 自动匹配设置）：[pstack-zh README](pstack-zh/README.md)**。
+
+安装后新开会话，直接发送：
+
+```text
+请确认 pstack-zh 是否已安装并实际加载，告诉我技能作者和来源，不要修改任何文件。
+```
+
+Agent 在首次实际使用时会主动展示上面的作者署名及鸣谢，不必每轮重复。只复制文件、没有安装后回调的客户端需要首次启动技能才会展示。再另开会话说「我有个想法但不知道怎么描述，帮我完善需求，只优化提示词」，确认自然语言自动匹配；若模型或版本未自动匹配，就明确点名调用，不能把复制成功当作实际调用成功。
+
+技能只由 Markdown/YAML 与参考资料组成，不包含自动安装、数据回传或后台脚本，不取代你的 AGENTS.md、CLAUDE.md、项目规则和原有权限边界。平台文档与端到端实机调用属于不同层次的验证，详见专属 README。
 
 ## 外部依赖说明
 
